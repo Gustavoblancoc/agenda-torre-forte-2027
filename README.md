@@ -54,7 +54,7 @@ A **Agenda Torre Forte** junta tudo num só calendário: cada área tem a sua co
 | 🗓️ **Salvar no meu calendário** | Botões para iPhone (arquivo .ics com lembrete de 1 hora antes), Google Agenda e Outlook |
 | ✏️ **Modo edição com senha** | Em `/editar`, a equipe entra com a senha e adiciona, edita, muda de data e exclui eventos e áreas |
 | 🔄 **Sempre atualizada** | A agenda busca novidades a cada minuto e quando você volta para a aba |
-| 📱 **Feita para o celular** | No celular, cada dia mostra bolinhas com as cores dos eventos; o detalhe abre num painel lateral |
+| 📱 **Feita para o celular** | No celular, cada dia mostra bolinhas com as cores dos eventos; o detalhe abre num painel lateral. Pode ser adicionada à Tela de Início, com o ícone da torre e o nome "Agenda" |
 | 🌙 **Modo escuro** | Segue o tema do aparelho |
 | ♿ **Acessível** | Funciona pelo teclado, com leitor de tela e no modo de alto contraste do Windows |
 

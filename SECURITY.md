@@ -22,7 +22,7 @@ Obrigado por avisar! Por favor, **não abra uma issue pública**. Use a aba **Se
 | Sem bibliotecas no site | Nenhuma dependência no navegador; ferramentas de teste verificadas com `npm audit` |
 | CodeQL e Dependabot | Análise de segurança e aviso de atualizações, automáticos |
 | Ações fixadas por SHA | As ferramentas do GitHub Actions estão presas a um commit exato |
-| Testes automáticos | 17 testes das regras, 13 testes de ataque ao banco e 18 cenários no navegador (computador, Android e iPhone) |
+| Testes automáticos | 18 testes das regras, 13 testes de ataque ao banco e 18 cenários no navegador (computador, Android e iPhone) |
 
 ## Limites conhecidos
 

@@ -9,7 +9,7 @@ import { cabecalhosDeSeguranca } from './cabecalhos.mjs';
 
 const raiz = fileURLToPath(new URL('../public/', import.meta.url));
 const porta = Number(process.env.PORTA || 4173);
-const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8' };
+const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json' };
 
 createServer(async (req, res) => {
   let caminho = decodeURIComponent(new URL(req.url, 'http://x').pathname);

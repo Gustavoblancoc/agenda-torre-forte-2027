@@ -149,3 +149,16 @@ test('o gerador de config recusa a chave secreta service_role', () => {
   assert.throws(() => rodar({ SUPABASE_URL: 'https://evil.example', SUPABASE_ANON_KEY: jwt('anon') }), /SUPABASE_URL/);
   assert.throws(() => rodar({ SUPABASE_URL: 'https://abc.supabase.co', SUPABASE_ANON_KEY: 'sb_secret_abc' }), /service_role/);
 });
+
+test('na Tela de Início do celular aparece o ícone da torre e o nome "Agenda"', async () => {
+  const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(html, /<link rel="apple-touch-icon" href="\/icones\/icone-180.png">/);
+  assert.match(html, /<meta name="apple-mobile-web-app-title" content="Agenda">/);
+  const manifesto = JSON.parse(await readFile(new URL('../public/manifest.webmanifest', import.meta.url), 'utf8'));
+  assert.equal(manifesto.short_name, 'Agenda');
+  for (const icone of [{ src: '/icones/icone-180.png' }, ...manifesto.icons]) {
+    const png = await readFile(new URL(`../public${icone.src}`, import.meta.url));
+    assert.equal(png.subarray(1, 4).toString(), 'PNG', icone.src);
+    if (icone.sizes) assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, icone.sizes);
+  }
+});

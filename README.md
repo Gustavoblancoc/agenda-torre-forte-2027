@@ -317,7 +317,7 @@ Feito por **Gustavo Blanco** para a juventude Torre Forte.
 | **1.1.0** | 07/12/2026 | Ícone da torre e nome "Agenda" na Tela de Início do celular |
 | **1.0.0** | 07/12/2026 | Código completo no GitHub, banco com RLS e funções com senha, testes e CI |
 | 0.2 | 13/11/2026 | Primeira versão no Netlify, com Supabase e edição em `/editar` |
-| 0.1 | 13/11/2026 | Primeira versão, criada dentro do Claude |
+| 0.1 | 13/11/2026 | Primeira versão, com link de edição e link só de visualização |
 
 Os detalhes de cada versão estão no [CHANGELOG.md](CHANGELOG.md). A versão atual também aparece no rodapé da agenda.
 

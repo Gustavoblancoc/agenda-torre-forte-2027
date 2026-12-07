@@ -46,8 +46,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Primeira versão no Netlify, aberta para qualquer pessoa sem login, com banco no Supabase e edição em `/editar` com senha
 
 ### [0.1] - 2026-11-13
-- Primeira versão, criada dentro do Claude, com link de edição e link só de visualização
+- Primeira versão, com link de edição e link só de visualização
 
-[1.2.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/7cfbc8c...main
-[1.1.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/bd33f71...7cfbc8c
-[1.0.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/tree/bd33f71
+[1.2.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/a096b4f...main
+[1.1.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/45a4bc3...a096b4f
+[1.0.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/tree/45a4bc3

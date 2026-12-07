@@ -1,15 +1,53 @@
 # Histórico de versões
 
-O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+Todas as mudanças importantes da **Agenda Torre Forte 2027** ficam registradas aqui.
+O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/):
+
+- **MAIOR** (2.0.0): mudança que quebra algo que já funcionava, como o formato do banco
+- **MENOR** (1.1.0): recurso novo, sem quebrar nada
+- **CORREÇÃO** (1.0.1): conserto de erro
+
+## [1.2.0] - 2026-12-07
+
+### Adicionado
+- Publicação automática: o Netlify publica sozinho cada mudança enviada ao GitHub
+- Robô que visita a agenda duas vezes por semana, para o plano gratuito do Supabase não pausar o banco
+- Versão do site no rodapé, com link para este histórico
+
+### Alterado
+- O site no ar passou a usar este código e o banco novo, com as mesmas áreas e cores da versão anterior
+- Senha da equipe trocada
+
+### Removido
+- Funções antigas do banco, que ficaram sem uso (menos portas abertas)
+
+### Segurança
+- Caracteres invisíveis escritos como códigos (`​`) no código-fonte, para não ficarem escondidos na leitura
+- Avisos esperados do painel de segurança do Supabase explicados no SECURITY.md
+
+## [1.1.0] - 2026-12-07
+
+### Adicionado
+- Ícone da torre e nome "Agenda" ao adicionar à Tela de Início do iPhone e do Android
+- Abertura em tela cheia, como um aplicativo
 
 ## [1.0.0] - 2026-12-07
 
 ### Adicionado
-- Calendário de 2027 com abas dos meses, legenda de áreas com cores e feriados nacionais
-- Painel do dia com local, link para o mapa e botões para salvar no calendário (iPhone, Google e Outlook)
-- Modo edição em `/editar`, protegido pela senha da equipe
-- Banco no Supabase com Row Level Security e funções que conferem senha e dados
-- Limite de tentativas de senha por aparelho e geral
-- Fontes guardadas no projeto, CSP restritiva e cabeçalhos de segurança no Netlify
-- Testes das regras, testes de ataque ao banco num PostgreSQL de verdade e testes no navegador
-- GitHub Actions, CodeQL e Dependabot
+- Código completo no GitHub, sem framework: calendário de 2027, áreas com cores, feriados, painel do dia, mapa e salvar no calendário (.ics, Google e Outlook)
+- Banco com Row Level Security: leitura pública e gravação só por funções que conferem a senha (bcrypt), validam os dados e limitam tentativas
+- CSP sem `unsafe-inline`, cabeçalhos de segurança e fontes guardadas no projeto
+- Testes das regras, testes de ataque ao banco num PostgreSQL de verdade e testes no navegador (computador, Android e iPhone)
+- GitHub Actions, CodeQL, Dependabot e README explicativo
+
+## Antes do GitHub
+
+### [0.2] - 2026-11-13
+- Primeira versão no Netlify, aberta para qualquer pessoa sem login, com banco no Supabase e edição em `/editar` com senha
+
+### [0.1] - 2026-11-13
+- Primeira versão, criada dentro do Claude, com link de edição e link só de visualização
+
+[1.2.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/7cfbc8c...main
+[1.1.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/bd33f71...7cfbc8c
+[1.0.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/tree/bd33f71

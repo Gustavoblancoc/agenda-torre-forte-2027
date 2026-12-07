@@ -1,6 +1,6 @@
 {
   "name": "agenda-torre-forte-2027",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Agenda compartilhada de eventos de 2027 da juventude Torre Forte. Site estático com banco Supabase protegido por RLS e senha da equipe.",
   "private": true,
   "type": "module",

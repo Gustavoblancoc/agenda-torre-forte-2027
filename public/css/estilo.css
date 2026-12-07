@@ -107,6 +107,8 @@ header.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: 
 .dots { display: none; gap: 3px; flex-wrap: wrap; }
 .dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
 .hint { color: var(--muted); font-size: 13px; margin: 0; }
+.rodape { color: var(--muted); font-size: 12px; text-align: center; padding-top: 4px; }
+.rodape a { color: var(--link); font-weight: 600; text-underline-offset: 2px; }
 
 /* Painel lateral */
 .overlay { position: fixed; inset: 0; background: rgba(10, 12, 25, .45); z-index: 20; display: flex; justify-content: flex-end; }

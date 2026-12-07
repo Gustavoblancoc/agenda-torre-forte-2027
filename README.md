@@ -14,6 +14,7 @@
   <a href="https://github.com/Gustavoblancoc/agenda-torre-forte-2027/actions/workflows/testes.yml"><img src="https://github.com/Gustavoblancoc/agenda-torre-forte-2027/actions/workflows/testes.yml/badge.svg" alt="Testes"></a>
   <a href="https://github.com/Gustavoblancoc/agenda-torre-forte-2027/actions/workflows/codeql.yml"><img src="https://github.com/Gustavoblancoc/agenda-torre-forte-2027/actions/workflows/codeql.yml/badge.svg" alt="Análise de segurança"></a>
   <img src="https://img.shields.io/badge/licen%C3%A7a-MIT-7E5210?style=flat-square" alt="Licença MIT">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/vers%C3%A3o-1.2.0-B7301F?style=flat-square" alt="Versão 1.2.0"></a>
 </p>
 
 <p align="center">
@@ -222,7 +223,7 @@ A ferramenta de segurança do GitHub lê o código procurando padrões de falhas
 
 São três tipos de teste, que rodam sozinhos no GitHub a cada mudança:
 
-**1. Testes das regras (18 testes).** Conferem sem abrir a tela: o ícone e o nome na Tela de Início, datas impossíveis, horários, limpeza de texto, escape contra XSS, cores, contraste do texto sobre a cor da área, feriados de 2027, links de mapa e calendário com a conversão de fuso horário, o arquivo .ics, os cabeçalhos de segurança e a recusa da chave secreta.
+**1. Testes das regras (19 testes).** Conferem sem abrir a tela: o ícone e o nome na Tela de Início, datas impossíveis, horários, limpeza de texto, escape contra XSS, cores, contraste do texto sobre a cor da área, feriados de 2027, links de mapa e calendário com a conversão de fuso horário, o arquivo .ics, os cabeçalhos de segurança e a recusa da chave secreta.
 
 **2. Testes do banco de dados (13 testes).** Rodam o `schema.sql` num **PostgreSQL de verdade** e atacam como visitante: tentam gravar direto nas tabelas, ler a senha, chamar as funções privadas, gravar sem senha, mandar dados inválidos e chutar a senha até ser bloqueado. Também conferem que rodar o arquivo de novo não apaga nada.
 
@@ -307,6 +308,18 @@ Feito por **Gustavo Blanco** para a juventude Torre Forte.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Gustavo%20Blanco-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gustavo-blancoc)
 [![GitHub](https://img.shields.io/badge/GitHub-Gustavoblancoc-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Gustavoblancoc)
+
+## 🗒️ Histórico de versões
+
+| Versão | Data | O que mudou |
+| --- | --- | --- |
+| **1.2.0** | 07/12/2026 | Site no ar com este código e o banco novo, publicação automática pelo GitHub e robô que mantém o banco ativo |
+| **1.1.0** | 07/12/2026 | Ícone da torre e nome "Agenda" na Tela de Início do celular |
+| **1.0.0** | 07/12/2026 | Código completo no GitHub, banco com RLS e funções com senha, testes e CI |
+| 0.2 | 13/11/2026 | Primeira versão no Netlify, com Supabase e edição em `/editar` |
+| 0.1 | 13/11/2026 | Primeira versão, criada dentro do Claude |
+
+Os detalhes de cada versão estão no [CHANGELOG.md](CHANGELOG.md). A versão atual também aparece no rodapé da agenda.
 
 ## 📄 Licença
 

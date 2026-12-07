@@ -162,3 +162,11 @@ test('na Tela de Início do celular aparece o ícone da torre e o nome "Agenda"'
     if (icone.sizes) assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, icone.sizes);
   }
 });
+
+test('a versão é a mesma no package.json, no rodapé do site, no README e no CHANGELOG', async () => {
+  const ler = (a) => readFile(new URL(a, import.meta.url), 'utf8');
+  const { version } = JSON.parse(await ler('../package.json'));
+  assert.match(await ler('../public/index.html'), new RegExp(`Versão ${version.replace(/\./g, '\\.')}<`));
+  assert.match(await ler('../README.md'), new RegExp(`vers%C3%A3o-${version}-`));
+  assert.match(await ler('../CHANGELOG.md'), new RegExp(`## \\[${version.replace(/\./g, '\\.')}\\]`));
+});

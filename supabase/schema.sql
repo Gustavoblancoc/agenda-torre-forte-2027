@@ -128,7 +128,7 @@ create or replace function privado.texto(p text, p_max int)
 returns text language sql immutable set search_path = '' as $$
   select case
     when p is null then null
-    when p ~ '[[:cntrl:]]' or p ~ '[​-‏‪-‮⁠-⁯﻿]' then null
+    when p ~ '[[:cntrl:]]' or p ~ '[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]' then null
     when char_length(btrim(p)) between 1 and p_max then btrim(p)
     else null
   end

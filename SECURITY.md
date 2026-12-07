@@ -24,7 +24,16 @@ Obrigado por avisar! Por favor, **não abra uma issue pública**. Use a aba **Se
 | Ações fixadas por SHA | As ferramentas do GitHub Actions estão presas a um commit exato |
 | Testes automáticos | 18 testes das regras, 13 testes de ataque ao banco e 18 cenários no navegador (computador, Android e iPhone) |
 
+## Avisos do Supabase que são esperados
+
+O painel de segurança do Supabase (Security Advisor) mostra dois tipos de aviso que fazem parte do projeto:
+
+- **"Public Can Execute SECURITY DEFINER Function"** nas funções `entrar`, `salvar_evento`, `excluir_evento`, `salvar_area` e `excluir_area`. Elas precisam ser chamadas pelo site, e cada uma confere a senha da equipe antes de fazer qualquer coisa.
+- **"RLS Enabled No Policy"** nas tabelas de `privado`. É de propósito: RLS ligado e nenhuma regra significa que ninguém de fora lê nem grava nelas.
+
 ## Limites conhecidos
+
+- **Plano gratuito do Supabase:** o banco pausa depois de 7 dias sem uso. O robô `manter-ativo.yml` abre a agenda duas vezes por semana para isso não acontecer.
 
 - **A senha é compartilhada pela equipe.** Não há contas individuais: qualquer pessoa com a senha pode editar tudo. Para trocar a senha, rode `select privado.definir_senha('nova-senha');` no SQL Editor do Supabase.
 - **O limite geral de tentativas** pode travar a edição da equipe por 15 minutos durante um ataque de força bruta. A consulta da agenda continua funcionando.

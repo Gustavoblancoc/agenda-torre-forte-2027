@@ -117,7 +117,7 @@ t('o banco confere os dados mesmo se o site for burlado', () => {
     { data: '2028-01-01' }, { data: '2026-12-31' },
     { horario: '25:00' }, { horario: '7:00' }, { horario: '19:30; drop table eventos' },
     { titulo: '' }, { titulo: '   ' }, { titulo: 'x'.repeat(81) }, { titulo: 'linha 1\nlinha 2' },
-    { titulo: 'texto‮invertido' }, { autor: null }, { local: 'y'.repeat(121) },
+    { titulo: 'texto\u202Einvertido' }, { autor: null }, { local: 'y'.repeat(121) },
   ];
   for (const campos of invalidos) assert.equal(rpc(evento(campos)).erro, 'dados_invalidos', JSON.stringify(campos));
   assert.equal(rpc(evento({ area: '00000000-0000-0000-0000-000000000000' })).erro, 'area_inexistente');

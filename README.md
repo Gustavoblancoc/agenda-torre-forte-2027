@@ -281,6 +281,8 @@ agenda-torre-forte-2027/
    - `SUPABASE_URL` = o Project URL
    - `SUPABASE_ANON_KEY` = a chave `anon`
 5. Publique. A agenda fica em `https://seu-site.netlify.app`, e a edição em `/editar`.
+6. Com o Netlify ligado ao GitHub, cada mudança enviada para a branch `main` vai para o ar sozinha.
+7. No plano gratuito, o Supabase pausa o banco depois de 7 dias sem uso. O robô [`manter-ativo.yml`](.github/workflows/manter-ativo.yml) visita a agenda duas vezes por semana para evitar isso. Se você mudar o endereço do site, troque-o nesse arquivo.
 
 </details>
 

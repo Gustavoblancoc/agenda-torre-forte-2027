@@ -1,0 +1,27 @@
+name: Manter o banco ativo
+
+# O plano gratuito do Supabase pausa o banco depois de 7 dias sem uso, e aí a agenda
+# para de carregar. Duas vezes por semana, este robô abre a agenda como um visitante
+# (só leitura), e o banco continua ativo. Nenhuma chave fica guardada aqui: o endereço e a
+# chave pública são lidos do próprio site publicado.
+on:
+  schedule:
+    - cron: '17 11 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visitar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abre a agenda como visitante
+        run: |
+          set -euo pipefail
+          config=$(curl -fsS --max-time 30 https://agenda-torre-forte-2027.netlify.app/js/config.js)
+          url=$(printf '%s' "$config" | grep -oE 'https://[a-z0-9-]+\.supabase\.co' | head -1)
+          chave=$(printf '%s' "$config" | grep -oE '"chave":"[^"]+"' | cut -d'"' -f4)
+          test -n "$url" && test -n "$chave"
+          areas=$(curl -fsS --max-time 30 "$url/rest/v1/areas?select=id" -H "apikey: $chave" -H "Authorization: Bearer $chave")
+          echo "Agenda respondeu com $(printf '%s' "$areas" | grep -o '"id"' | wc -l) área(s)."

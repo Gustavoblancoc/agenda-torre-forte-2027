@@ -27,8 +27,8 @@ test('horário no formato HH:MM de 24 horas', () => {
 test('texto: limpa quebras de linha, invisíveis e inversão, e corta sem partir emoji', () => {
   assert.equal(texto('  Culto   de   jovens  ', 80), 'Culto de jovens');
   assert.equal(texto('linha 1\nlinha 2\r\nfim', 80), 'linha 1 linha 2 fim');
-  assert.equal(texto('a‮gnp.exe', 80), 'a gnp.exe');
-  assert.equal(texto('zero​width', 80), 'zero width');
+  assert.equal(texto('a\u202Egnp.exe', 80), 'a gnp.exe');
+  assert.equal(texto('zero\u200Bwidth', 80), 'zero width');
   assert.equal(texto('🔥🔥🔥', 2), '🔥🔥');
   assert.equal(texto(null, 10), '');
   assert.equal(texto(42, 10), '42');

@@ -1,0 +1,7 @@
+node_modules/
+public/js/config.js
+test-results/
+playwright-report/
+.env
+.env.*
+.netlify/

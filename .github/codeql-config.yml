@@ -1,0 +1,3 @@
+# O CodeQL analisa o código escrito para a agenda.
+paths-ignore:
+  - node_modules

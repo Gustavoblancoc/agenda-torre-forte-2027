@@ -1,0 +1,22 @@
+{
+  "name": "agenda-torre-forte-2027",
+  "version": "1.0.0",
+  "description": "Agenda compartilhada de eventos de 2027 da juventude Torre Forte. Site estático com banco Supabase protegido por RLS e senha da equipe.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "config": "node scripts/config.mjs",
+    "start": "node scripts/servidor.mjs",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:e2e": "playwright test",
+    "test:tudo": "npm test && playwright test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "Gustavo Blanco (https://github.com/Gustavoblancoc)",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

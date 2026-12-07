@@ -1,0 +1,40 @@
+# Configuração do Netlify
+# - publica só a pasta public/ (o resto do repositório não vai para o ar)
+# - gera o config.js a partir das variáveis SUPABASE_URL e SUPABASE_ANON_KEY
+# - /editar abre a mesma página, no modo de edição
+[build]
+  publish = "public"
+  command = "node scripts/config.mjs"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/editar"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# O site muda pouco e é pequeno: o navegador sempre confere se há versão nova
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/fontes/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

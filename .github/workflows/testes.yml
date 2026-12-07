@@ -1,0 +1,44 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '41 9 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    # Um PostgreSQL de verdade para testar as regras de segurança do banco (supabase/schema.sql)
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Testes das regras e do banco de dados
+        run: npm test
+      - name: Instala o navegador
+        run: npx playwright install --with-deps chromium webkit
+      - name: Testes de ponta a ponta (computador, Android e iPhone/Safari)
+        run: npx playwright test
+      - name: Falhas de segurança nas ferramentas
+        run: npm audit --audit-level=low

@@ -222,7 +222,7 @@ A ferramenta de segurança do GitHub lê o código procurando padrões de falhas
 
 São três tipos de teste, que rodam sozinhos no GitHub a cada mudança:
 
-**1. Testes das regras (17 testes).** Conferem sem abrir a tela: datas impossíveis, horários, limpeza de texto, escape contra XSS, cores, contraste do texto sobre a cor da área, feriados de 2027, links de mapa e calendário com a conversão de fuso horário, o arquivo .ics, os cabeçalhos de segurança e a recusa da chave secreta.
+**1. Testes das regras (18 testes).** Conferem sem abrir a tela: o ícone e o nome na Tela de Início, datas impossíveis, horários, limpeza de texto, escape contra XSS, cores, contraste do texto sobre a cor da área, feriados de 2027, links de mapa e calendário com a conversão de fuso horário, o arquivo .ics, os cabeçalhos de segurança e a recusa da chave secreta.
 
 **2. Testes do banco de dados (13 testes).** Rodam o `schema.sql` num **PostgreSQL de verdade** e atacam como visitante: tentam gravar direto nas tabelas, ler a senha, chamar as funções privadas, gravar sem senha, mandar dados inválidos e chutar a senha até ser bloqueado. Também conferem que rodar o arquivo de novo não apaga nada.
 

@@ -1,27 +1,69 @@
 name: Manter o banco ativo
 
-# O plano gratuito do Supabase pausa o banco depois de 7 dias sem uso, e aí a agenda
-# para de carregar. Duas vezes por semana, este robô abre a agenda como um visitante
-# (só leitura), e o banco continua ativo. Nenhuma chave fica guardada aqui: o endereço e a
-# chave pública são lidos do próprio site publicado.
+# O plano gratuito do Supabase pausa o banco quando ele passa 7 dias sem "atividade
+# suficiente". Visitar duas vezes por semana não bastou: o banco foi pausado em 21/12/2026
+# mesmo com as visitas de 15 e 17/12 dando certo. Por isso este robô agora visita a agenda
+# DE HORA EM HORA, como um visitante comum (só leitura), parecido com o monitor que já
+# mantém o outro projeto do Supabase ativo.
+#
+# Nenhuma chave fica guardada aqui: o endereço do banco e a chave pública (anon) são lidos
+# do próprio site publicado, que já entrega esses dados para qualquer visitante.
 on:
   schedule:
-    - cron: '17 11 * * 1,4'
+    # No minuto 23 de cada hora. O GitHub às vezes atrasa ou pula um horário quando está
+    # cheio; rodar de hora em hora deixa folga de sobra.
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
+  # Só para o último passo: reativar o próprio agendamento (veja a explicação lá).
+  actions: write
+
+concurrency:
+  group: manter-ativo
+  cancel-in-progress: false
 
 jobs:
   visitar:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Abre a agenda como visitante
         run: |
           set -euo pipefail
-          config=$(curl -fsS --max-time 30 https://agenda-torre-forte-2027.netlify.app/js/config.js)
+          site=https://agenda-torre-forte-2027.netlify.app
+
+          # 1) O site está no ar? (tenta de novo algumas vezes antes de desistir)
+          curl -fsS --retry 3 --retry-delay 10 --max-time 30 "$site/" -o /dev/null
+          config=$(curl -fsS --retry 3 --retry-delay 10 --max-time 30 "$site/js/config.js")
+
+          # 2) Endereço do banco e chave pública, lidos do site publicado.
           url=$(printf '%s' "$config" | grep -oE 'https://[a-z0-9-]+\.supabase\.co' | head -1)
           chave=$(printf '%s' "$config" | grep -oE '"chave":"[^"]+"' | cut -d'"' -f4)
           test -n "$url" && test -n "$chave"
-          areas=$(curl -fsS --max-time 30 "$url/rest/v1/areas?select=id" -H "apikey: $chave" -H "Authorization: Bearer $chave")
-          echo "Agenda respondeu com $(printf '%s' "$areas" | grep -o '"id"' | wc -l) área(s)."
+          echo "::add-mask::$chave"
+
+          # 3) Lê as áreas e os eventos, do mesmo jeito que a página da agenda faz.
+          ler() {
+            curl -fsS --retry 3 --retry-delay 20 --retry-all-errors --max-time 30 \
+              "$url/rest/v1/$1" -H "apikey: $chave" -H "Authorization: Bearer $chave"
+          }
+          areas=$(ler 'areas?select=id')
+          eventos=$(ler 'eventos?select=id')
+          n_areas=$(printf '%s' "$areas" | grep -o '"id"' | wc -l)
+          n_eventos=$(printf '%s' "$eventos" | grep -o '"id"' | wc -l)
+          echo "Agenda respondeu: $n_areas área(s) e $n_eventos evento(s)."
+
+          # Sem nenhuma área, o banco respondeu mas está vazio ou errado: melhor avisar.
+          test "$n_areas" -gt 0
+
+      - name: Mantém o agendamento ligado
+        # O GitHub desliga sozinho o agendamento de um repositório público que passa 60
+        # dias sem nenhuma mudança. Reativar o próprio robô a cada execução evita isso.
+        # Se este passo falhar, a visita acima já foi feita, então ele não derruba o robô.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable manter-ativo.yml --repo "$GITHUB_REPOSITORY"

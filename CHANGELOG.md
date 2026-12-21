@@ -7,6 +7,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - **MENOR** (1.1.0): recurso novo, sem quebrar nada
 - **CORREÇÃO** (1.0.1): conserto de erro
 
+## [1.2.1] - 2026-12-21
+
+### Corrigido
+- O Supabase pausou o banco em 21/12 mesmo com o robô visitando duas vezes por semana. O robô agora visita de hora em hora, lê as áreas e os eventos e tenta de novo antes de dar erro
+- O robô reativa o próprio agendamento a cada visita, para o GitHub não desligá-lo depois de 60 dias sem mudanças no repositório
+
 ## [1.2.0] - 2026-12-07
 
 ### Adicionado
@@ -48,6 +54,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ### [0.1] - 2026-11-13
 - Primeira versão, com link de edição e link só de visualização
 
-[1.2.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/a096b4f...main
+[1.2.1]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/37fe8a8...main
+[1.2.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/a096b4f...37fe8a8
 [1.1.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/45a4bc3...a096b4f
 [1.0.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/tree/45a4bc3

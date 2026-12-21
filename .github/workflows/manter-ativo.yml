@@ -3,8 +3,9 @@ name: Manter o banco ativo
 # O plano gratuito do Supabase pausa o banco quando ele passa 7 dias sem "atividade
 # suficiente". Visitar duas vezes por semana não bastou: o banco foi pausado em 21/12/2026
 # mesmo com as visitas de 15 e 17/12 dando certo. Por isso este robô agora visita a agenda
-# DE HORA EM HORA, como um visitante comum (só leitura), parecido com o monitor que já
-# mantém o outro projeto do Supabase ativo.
+# DE HORA EM HORA, como um visitante comum (só leitura). O agendamento do GitHub atrasa ou
+# pula horários, então isto é a RESERVA: a proteção principal roda no próprio banco
+# (veja supabase/manter-ativo.sql).
 #
 # Nenhuma chave fica guardada aqui: o endereço do banco e a chave pública (anon) são lidos
 # do próprio site publicado, que já entrega esses dados para qualquer visitante.

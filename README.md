@@ -14,7 +14,7 @@
   <a href="https://github.com/Gustavoblancoc/agenda-torre-forte-2027/actions/workflows/testes.yml"><img src="https://github.com/Gustavoblancoc/agenda-torre-forte-2027/actions/workflows/testes.yml/badge.svg" alt="Testes"></a>
   <a href="https://github.com/Gustavoblancoc/agenda-torre-forte-2027/actions/workflows/codeql.yml"><img src="https://github.com/Gustavoblancoc/agenda-torre-forte-2027/actions/workflows/codeql.yml/badge.svg" alt="Análise de segurança"></a>
   <img src="https://img.shields.io/badge/licen%C3%A7a-MIT-7E5210?style=flat-square" alt="Licença MIT">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/vers%C3%A3o-1.2.1-B7301F?style=flat-square" alt="Versão 1.2.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/vers%C3%A3o-1.2.2-B7301F?style=flat-square" alt="Versão 1.2.2"></a>
 </p>
 
 <p align="center">
@@ -283,7 +283,9 @@ agenda-torre-forte-2027/
    - `SUPABASE_ANON_KEY` = a chave `anon`
 5. Publique. A agenda fica em `https://seu-site.netlify.app`, e a edição em `/editar`.
 6. Com o Netlify ligado ao GitHub, cada mudança enviada para a branch `main` vai para o ar sozinha.
-7. No plano gratuito, o Supabase pausa o banco quando ele passa 7 dias sem "atividade suficiente". O robô [`manter-ativo.yml`](.github/workflows/manter-ativo.yml) visita a agenda **de hora em hora** (duas vezes por semana não bastou) e reativa o próprio agendamento a cada visita, para o GitHub não desligá-lo depois de 60 dias sem mudanças no repositório. Para conferir, abra a aba **Actions → Manter o banco ativo**: cada execução verde mostra quantas áreas e eventos a agenda devolveu. Se você mudar o endereço do site, troque-o nesse arquivo.
+7. No plano gratuito, o Supabase pausa o banco quando ele passa 7 dias sem "atividade suficiente". Duas proteções evitam isso:
+   - **No próprio Supabase (principal):** rode [`supabase/manter-ativo.sql`](supabase/manter-ativo.sql) no SQL Editor, trocando o id do projeto e a chave `anon`. O banco passa a visitar a agenda pela API pública de hora em hora. Para conferir: `select jobname, status, start_time from cron.job_run_details join cron.job using (jobid) order by start_time desc limit 5;`
+   - **No GitHub (reserva):** o robô [`manter-ativo.yml`](.github/workflows/manter-ativo.yml) também tenta visitar de hora em hora e reativa o próprio agendamento a cada visita. O agendamento do GitHub atrasa ou pula horários, por isso ele é só a reserva. Para conferir, abra **Actions → Manter o banco ativo**. Se você mudar o endereço do site, troque-o nesse arquivo.
 
 </details>
 
@@ -313,6 +315,7 @@ Feito por **Gustavo Blanco** para a juventude Torre Forte.
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| **1.2.2** | 21/12/2026 | O próprio banco visita a agenda de hora em hora; o robô do GitHub vira reserva |
 | **1.2.1** | 21/12/2026 | Robô que mantém o banco ativo passa a visitar a agenda de hora em hora |
 | **1.2.0** | 07/12/2026 | Site no ar com este código e o banco novo, publicação automática pelo GitHub e robô que mantém o banco ativo |
 | **1.1.0** | 07/12/2026 | Ícone da torre e nome "Agenda" na Tela de Início do celular |

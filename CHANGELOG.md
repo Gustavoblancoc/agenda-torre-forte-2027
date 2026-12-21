@@ -7,6 +7,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - **MENOR** (1.1.0): recurso novo, sem quebrar nada
 - **CORREÇÃO** (1.0.1): conserto de erro
 
+## [1.2.2] - 2026-12-21
+
+### Corrigido
+- O agendamento do GitHub não rodou nenhuma vez nas primeiras horas depois da mudança para "de hora em hora". Agora o próprio banco do Supabase visita a agenda pela API pública de hora em hora ([`supabase/manter-ativo.sql`](supabase/manter-ativo.sql)), e o robô do GitHub fica como reserva
+
 ## [1.2.1] - 2026-12-21
 
 ### Corrigido
@@ -54,7 +59,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ### [0.1] - 2026-11-13
 - Primeira versão, com link de edição e link só de visualização
 
-[1.2.1]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/37fe8a8...main
+[1.2.2]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/8b78d05...main
+[1.2.1]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/37fe8a8...8b78d05
 [1.2.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/a096b4f...37fe8a8
 [1.1.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/compare/45a4bc3...a096b4f
 [1.0.0]: https://github.com/Gustavoblancoc/agenda-torre-forte-2027/tree/45a4bc3
